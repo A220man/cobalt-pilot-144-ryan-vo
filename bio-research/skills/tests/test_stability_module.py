@@ -67,3 +67,52 @@ if __name__ == "__main__":
     import pytest
 
     raise SystemExit(pytest.main([__file__, "-v"]))
+
+
+def test_discover_skills_is_recursive_and_sorted(tmp_path):
+    from stability import discover_skills
+
+    (tmp_path / "plugin-a" / "skills" / "s1").mkdir(parents=True)
+    (tmp_path / "plugin-a" / "skills" / "s1" / "SKILL.md").write_text(
+        '---\nstability: "stable"\n---\n', encoding="utf-8"
+    )
+    (tmp_path / "s2").mkdir()
+    (tmp_path / "s2" / "SKILL.md").write_text(
+        '---\nstability: "experimental"\n---\n', encoding="utf-8"
+    )
+    found = discover_skills(tmp_path)
+    assert [p.name for p in found] == ["SKILL.md", "SKILL.md"]
+    assert found == sorted(found)
+    assert discover_skills(tmp_path / "missing") == []
+
+
+def test_filter_by_stability_selects_matching_skills(tmp_path):
+    from stability import filter_by_stability
+
+    for name, value in [
+        ("stable-one", "stable"),
+        ("stable-two", "stable"),
+        ("exp-one", "experimental"),
+        ("dep-one", "deprecated"),
+    ]:
+        d = tmp_path / name
+        d.mkdir()
+        (d / "SKILL.md").write_text(
+            f'---\nstability: "{value}"\n---\n', encoding="utf-8"
+        )
+    # A malformed skill must be skipped, not raise.
+    bad = tmp_path / "broken"
+    bad.mkdir()
+    (bad / "SKILL.md").write_text("---\nname: x\n---\n", encoding="utf-8")
+
+    stable = filter_by_stability(tmp_path, "stable")
+    assert [p.parent.name for p in stable] == ["stable-one", "stable-two"]
+    assert filter_by_stability(tmp_path, "deprecated")[0].parent.name == "dep-one"
+
+
+def test_filter_by_stability_rejects_unknown_value(tmp_path):
+    import pytest
+    from stability import filter_by_stability
+
+    with pytest.raises(ValueError):
+        filter_by_stability(tmp_path, "beta")

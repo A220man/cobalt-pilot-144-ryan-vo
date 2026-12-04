@@ -1,6 +1,6 @@
 # cobalt-pilot-144-ryan-vo — Ryan Vo
 
-Current version: `1.8.0`.
+Current version: `1.9.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -34,6 +34,18 @@ Added stability lifecycle frontmatter to skills (experimental/stable/deprecated)
 - `deprecated-demo/SKILL.md` with `stability: deprecated` frontmatter
 - README documents the stability field for agent filtering
 
+
+### stability-discovery
+
+Agent-facing discovery helpers for the stability lifecycle field:
+
+- `discover_skills(root)` recursively finds every `SKILL.md` under a plugin pool
+- `filter_by_stability(root, value)` returns only skills declaring that stability
+  (`experimental` | `stable` | `deprecated`); unknown values raise `ValueError`
+- `python3 bio-research/skills/stability.py <dir>` scans a directory tree
+  recursively and reports missing/invalid `stability` fields
+
+Tests: `bio-research/skills/tests/test_stability_module.py` (12 passing).
 
 ## Planned Features
 

@@ -12,6 +12,11 @@ Frontmatter format (YAML between ``---`` fences)::
     ---
 
 Only ``experimental``, ``stable`` and ``deprecated`` are valid values.
+
+Discovery helpers build on the single-file validators so an agent scanning a
+plugin pool can filter skills by lifecycle before invoking them::
+
+    stable = filter_by_stability(".", "stable")
 """
 
 from __future__ import annotations
@@ -87,6 +92,40 @@ def validate_skill_dir(skill_dir: Union[str, Path]) -> List[str]:
     return validate_stability(Path(skill_dir) / SKILLMD_FILENAME)
 
 
+def discover_skills(root: Union[str, Path]) -> List[Path]:
+    """Return every ``SKILL.md`` under ``root`` as a sorted list of paths.
+
+    The search is recursive so a plugin pool laid out as
+    ``<root>/<plugin>/skills/<skill>/SKILL.md`` is discovered. Missing roots
+    yield an empty list.
+    """
+    root_path = Path(root)
+    if not root_path.is_dir():
+        return []
+    return sorted(root_path.rglob(SKILLMD_FILENAME))
+
+
+def filter_by_stability(
+    root: Union[str, Path], stability: str
+) -> List[Path]:
+    """Return SKILL.md paths under ``root`` declaring ``stability``.
+
+    ``stability`` must be one of :data:`VALID_STABILITY`; an unknown value
+    raises :class:`ValueError`. Files with a missing or invalid field are
+    skipped rather than raising, so one malformed skill cannot break a scan.
+    """
+    if stability not in VALID_STABILITY:
+        raise ValueError(
+            f"unknown stability '{stability}'; "
+            f"expected one of {', '.join(VALID_STABILITY)}"
+        )
+    return [
+        path
+        for path in discover_skills(root)
+        if read_stability(path) == stability
+    ]
+
+
 def main(argv: Union[List[str], None] = None) -> int:
     """CLI: validate one or more SKILL.md files or skill directories."""
     parser = argparse.ArgumentParser(
@@ -95,15 +134,22 @@ def main(argv: Union[List[str], None] = None) -> int:
     parser.add_argument(
         "paths",
         nargs="+",
-        help="SKILL.md files or skill directories containing SKILL.md",
+        help="SKILL.md files or directories to scan recursively for SKILL.md",
     )
     args = parser.parse_args(argv)
 
     errors: List[str] = []
     for raw in args.paths:
         path = Path(raw)
-        target = path / SKILLMD_FILENAME if path.is_dir() else path
-        errors.extend(validate_stability(target))
+        if path.is_dir():
+            targets = discover_skills(path)
+            if not targets:
+                errors.append(f"{path}: no {SKILLMD_FILENAME} files found")
+            errors.extend(
+                error for target in targets for error in validate_stability(target)
+            )
+        else:
+            errors.extend(validate_stability(path))
 
     for error in errors:
         print(error, file=sys.stderr)

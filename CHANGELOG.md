@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+### Added
+- **stability-discovery**: `discover_skills()` and `filter_by_stability()` in
+  `bio-research/skills/stability.py` let an agent scan a plugin pool and select
+  skills by lifecycle (`experimental` | `stable` | `deprecated`). CLI now scans
+  directories recursively. Tests: `bio-research/skills/tests/test_stability_module.py`.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

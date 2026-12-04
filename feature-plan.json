@@ -52,6 +52,23 @@
       ],
       "implementation": [],
       "tests": []
+    },
+    {
+      "id": "stability-discovery",
+      "title": "Agent-facing skill discovery/filter by stability lifecycle",
+      "status": "done",
+      "acceptance": [
+        "discover_skills(root) recursively finds every SKILL.md under a plugin pool",
+        "filter_by_stability(root, value) returns only skills declaring that stability",
+        "Unknown stability value raises ValueError; malformed skills are skipped",
+        "CLI scans directories recursively and reports missing/invalid fields"
+      ],
+      "implementation": [
+        "bio-research/skills/stability.py (discover_skills, filter_by_stability, recursive CLI)"
+      ],
+      "tests": [
+        "bio-research/skills/tests/test_stability_module.py"
+      ]
     }
   ]
 }

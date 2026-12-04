@@ -44,3 +44,17 @@ Acceptance:
 - Skill provides 50+ recommended colloquial expressions
 - 4-layer quality check system implemented
 
+### stability-discovery — Agent-facing skill discovery/filter by stability lifecycle
+
+Status: done
+
+Acceptance:
+- discover_skills(root) recursively finds every SKILL.md under a plugin pool
+- filter_by_stability(root, value) returns only skills declaring that stability
+- Unknown stability value raises ValueError; malformed skills are skipped
+- CLI scans directories recursively and reports missing/invalid fields
+
+Implementation: `bio-research/skills/stability.py (discover_skills, filter_by_stability, recursive CLI)`
+
+Tests: `bio-research/skills/tests/test_stability_module.py`
+
