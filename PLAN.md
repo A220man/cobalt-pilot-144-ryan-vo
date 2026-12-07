@@ -23,7 +23,7 @@ Tests: `bio-research/skills/nextflow-development/tests/test_validators.py`
 
 ### stability-frontmatter — Add stability lifecycle frontmatter to skills (experimental/stable/deprecated)
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - SKILL.md schema includes stability field with enum: experimental|stable|deprecated

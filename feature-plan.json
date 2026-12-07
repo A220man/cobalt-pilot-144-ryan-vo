@@ -23,7 +23,7 @@
     {
       "id": "stability-frontmatter",
       "title": "Add stability lifecycle frontmatter to skills (experimental/stable/deprecated)",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "SKILL.md schema includes stability field with enum: experimental|stable|deprecated",
         "Existing skills updated with appropriate stability values",
