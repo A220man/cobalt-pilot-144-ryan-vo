@@ -36,13 +36,17 @@ Tests: `bio-research/skills/tests/test_skill_stability.py`, `bio-research/skills
 
 ### chinese-content-quality-skill — Add Chinese content quality / anti-AI-slop skill for marketing plugin
 
-Status: planned
+Status: done
 
 Acceptance:
 - Skill detects 30+ banned Chinese AI filler phrases
 - Skill enforces Chinese punctuation rules
 - Skill provides 50+ recommended colloquial expressions
 - 4-layer quality check system implemented
+
+Implementation: `bio-research/skills/chinese_quality.py`
+
+Tests: `bio-research/skills/tests/test_chinese_quality.py`
 
 ### stability-discovery — Agent-facing skill discovery/filter by stability lifecycle
 

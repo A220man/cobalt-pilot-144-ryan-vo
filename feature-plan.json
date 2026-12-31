@@ -43,15 +43,19 @@
     {
       "id": "chinese-content-quality-skill",
       "title": "Add Chinese content quality / anti-AI-slop skill for marketing plugin",
-      "status": "planned",
+      "status": "done",
       "acceptance": [
         "Skill detects 30+ banned Chinese AI filler phrases",
         "Skill enforces Chinese punctuation rules",
         "Skill provides 50+ recommended colloquial expressions",
         "4-layer quality check system implemented"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "bio-research/skills/chinese_quality.py"
+      ],
+      "tests": [
+        "bio-research/skills/tests/test_chinese_quality.py"
+      ]
     },
     {
       "id": "stability-discovery",
